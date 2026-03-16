@@ -14,7 +14,7 @@ public class ForgotPasswordPage {
         this.driver = driver;
     }
 
-    @Step("Перейти по ссылке 'Войти' из формы восстановления пароля")
+    @Step("Перейти по ссылке Войти")
     public void clickLoginLink() {
         driver.findElement(loginLink).click();
     }

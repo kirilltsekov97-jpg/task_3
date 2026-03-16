@@ -4,6 +4,10 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class MainPage {
 
@@ -41,6 +45,13 @@ public class MainPage {
         driver.findElement(stellarBurgersLogo).click();
     }
 
+    @Step("Проверить, что главная страница открыта")
+    public boolean isConstructorButtonVisible() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(constructorButton));
+        return driver.findElement(constructorButton).isDisplayed();
+    }
+
     @Step("Нажать на Булки")
     public void clickBunsTab() {
         clickByJs(bunsTab);
@@ -54,6 +65,36 @@ public class MainPage {
     @Step("Нажать Начинки")
     public void clickFillingsTab() {
         clickByJs(fillingsTab);
+    }
+
+    @Step("Проверить, что вкладка Булки активна")
+    public boolean isBunsTabActive() {
+        waitForTabToBeActive(bunsTab);
+        return driver.findElement(bunsTab)
+                .getAttribute("class")
+                .contains("tab_tab_type_current");
+    }
+
+    @Step("Проверить, что вкладка Соусы активна")
+    public boolean isSaucesTabActive() {
+        waitForTabToBeActive(saucesTab);
+        return driver.findElement(saucesTab)
+                .getAttribute("class")
+                .contains("tab_tab_type_current");
+    }
+
+    @Step("Проверить, что вкладка Начинки активна")
+    public boolean isFillingsTabActive() {
+        waitForTabToBeActive(fillingsTab);
+        return driver.findElement(fillingsTab)
+                .getAttribute("class")
+                .contains("tab_tab_type_current");
+    }
+
+    @Step("Дождаться активности вкладки")
+    public void waitForTabToBeActive(By locator) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.attributeContains(locator, "class", "tab_tab_type_current"));
     }
 
     @Step("Кликнуть по элементу через JavaScript")
@@ -71,17 +112,5 @@ public class MainPage {
                 "arguments[0].scrollIntoView({block: 'center'});",
                 driver.findElement(locator)
         );
-    }
-
-    public By getBunsTab() {
-        return bunsTab;
-    }
-
-    public By getSaucesTab() {
-        return saucesTab;
-    }
-
-    public By getFillingsTab() {
-        return fillingsTab;
     }
 }

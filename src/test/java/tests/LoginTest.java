@@ -3,20 +3,16 @@ package tests;
 import config.TestData;
 import config.User;
 import config.UserClient;
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import pageobjects.ForgotPasswordPage;
 import pageobjects.LoginPage;
 import pageobjects.MainPage;
 import pageobjects.RegisterPage;
-
-import java.time.Duration;
 
 public class LoginTest extends BaseTest {
 
@@ -41,6 +37,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @Description("Проверяем вход по кнопке Войти в аккаунт на главной странице")
     public void shouldLoginFromMainPageButton() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -48,10 +45,11 @@ public class LoginTest extends BaseTest {
         mainPage.clickLoginAccountButton();
         loginPage.login(user.getEmail(), user.getPassword());
 
-        assertMainPageOpenedAfterLogin();
+        assertMainPageOpenedAfterLogin(mainPage);
     }
 
     @Test
+    @Description("Проверяем вход через кнопку Личный кабинет")
     public void shouldLoginFromPersonalAccountButton() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -59,10 +57,11 @@ public class LoginTest extends BaseTest {
         mainPage.clickPersonalAccountButton();
         loginPage.login(user.getEmail(), user.getPassword());
 
-        assertMainPageOpenedAfterLogin();
+        assertMainPageOpenedAfterLogin(mainPage);
     }
 
     @Test
+    @Description("Проверяем вход через форму регистрации")
     public void shouldLoginFromRegisterForm() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -73,10 +72,11 @@ public class LoginTest extends BaseTest {
         registerPage.clickLoginLink();
         loginPage.login(user.getEmail(), user.getPassword());
 
-        assertMainPageOpenedAfterLogin();
+        assertMainPageOpenedAfterLogin(mainPage);
     }
 
     @Test
+    @Description("Проверяем входа через форму восстановления пароля")
     public void shouldLoginFromForgotPasswordForm() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -87,13 +87,10 @@ public class LoginTest extends BaseTest {
         forgotPasswordPage.clickLoginLink();
         loginPage.login(user.getEmail(), user.getPassword());
 
-        assertMainPageOpenedAfterLogin();
+        assertMainPageOpenedAfterLogin(mainPage);
     }
 
-    private void assertMainPageOpenedAfterLogin() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//p[text()='Конструктор']")));
-
-        Assert.assertTrue(driver.findElement(By.xpath(".//p[text()='Конструктор']")).isDisplayed());
+    private void assertMainPageOpenedAfterLogin(MainPage mainPage) {
+        Assert.assertTrue(mainPage.isConstructorButtonVisible());
     }
 }

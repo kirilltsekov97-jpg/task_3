@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 public class BaseTest {
 
     protected WebDriver driver;
-    protected final String BASE_URL = "https://stellarburgers.education-services.ru/";
+    protected static final String BASE_URL = "https://stellarburgers.education-services.ru/";
 
     @Before
     public void setUp() {

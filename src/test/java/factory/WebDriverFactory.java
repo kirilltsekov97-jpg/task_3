@@ -37,8 +37,15 @@ public class WebDriverFactory {
     private static WebDriver createYandexDriver() {
         WebDriverManager.chromedriver().browserVersion("142").setup();
 
+        String yandexBinary = System.getProperty("yandex.binary");
+        if (yandexBinary == null || yandexBinary.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Не задаем путь к Yandex браузеру"
+            );
+        }
+
         ChromeOptions options = new ChromeOptions();
-        options.setBinary("C:\\Users\\Kirill\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe");
+        options.setBinary(yandexBinary);
         options.addArguments("--start-maximized");
 
         WebDriver driver = new ChromeDriver(options);

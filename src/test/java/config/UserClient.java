@@ -18,7 +18,7 @@ public class UserClient {
         RestAssured.baseURI = BASE_URL;
     }
 
-    @Step("Создать пользователя через API")
+    @Step("Создать пользователя")
     public Response createUser(User user) {
         return given()
                 .contentType(JSON)
@@ -26,7 +26,7 @@ public class UserClient {
                 .post(REGISTER_PATH);
     }
 
-    @Step("Логин пользователя через API")
+    @Step("Логин пользователя")
     public Response loginUser(User user) {
         return given()
                 .contentType(JSON)
@@ -34,7 +34,7 @@ public class UserClient {
                 .post(LOGIN_PATH);
     }
 
-    @Step("Удалить пользователя через API")
+    @Step("Удалить пользователя")
     public Response deleteUser(String accessToken) {
         return given()
                 .header("Authorization", accessToken)
