@@ -1,5 +1,5 @@
 package tests;
-
+import io.qameta.allure.Description;
 import config.TestData;
 import config.User;
 import config.UserClient;
@@ -8,14 +8,13 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+
+
 import pageobjects.LoginPage;
 import pageobjects.MainPage;
 import pageobjects.ProfilePage;
 
-import java.time.Duration;
+
 
 public class ProfileNavigationTest extends BaseTest {
 
@@ -40,21 +39,22 @@ public class ProfileNavigationTest extends BaseTest {
     }
 
     @Test
+    @Description("Проверяем переход в личный кабинет по клику на кнопку Личный кабинет")
     public void shouldOpenPersonalAccountByClick() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
-
+        ProfilePage profilePage = new ProfilePage(driver);
         mainPage.clickLoginAccountButton();
         loginPage.login(user.getEmail(), user.getPassword());
         mainPage.clickPersonalAccountButton();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.urlContains("/account/profile"));
 
-        Assert.assertTrue(driver.getCurrentUrl().contains("/account/profile"));
+
+        Assert.assertTrue(profilePage.isProfilePageOpened());
     }
 
     @Test
+    @Description("Проверяем переход из личного кабинета в конструктор по кнопке Конструктор")
     public void shouldOpenConstructorFromPersonalAccountByConstructorButton() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -64,13 +64,12 @@ public class ProfileNavigationTest extends BaseTest {
         mainPage.clickPersonalAccountButton();
         mainPage.clickConstructorButton();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//h1[contains(text(),'Соберите бургер')]")));
 
-        Assert.assertTrue(driver.findElement(By.xpath(".//h1[contains(text(),'Соберите бургер')]")).isDisplayed());
+        Assert.assertTrue(mainPage.isConstructorHeaderDisplayed());
     }
 
     @Test
+    @Description("Проверяем переход из личного кабинета в конструктор по клику на логотип Stellar Burgers")
     public void shouldOpenConstructorFromPersonalAccountByLogo() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -80,13 +79,12 @@ public class ProfileNavigationTest extends BaseTest {
         mainPage.clickPersonalAccountButton();
         mainPage.clickStellarBurgersLogo();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//h1[contains(text(),'Соберите бургер')]")));
 
-        Assert.assertTrue(driver.findElement(By.xpath(".//h1[contains(text(),'Соберите бургер')]")).isDisplayed());
+        Assert.assertTrue(mainPage.isConstructorHeaderDisplayed());
     }
 
     @Test
+    @Description("Выход из аккаунта по кнопке Выйти в личном кабинете")
     public void shouldLogoutFromPersonalAccount() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -97,9 +95,7 @@ public class ProfileNavigationTest extends BaseTest {
         mainPage.clickPersonalAccountButton();
         profilePage.clickLogoutButton();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//button[text()='Войти']")));
 
-        Assert.assertTrue(driver.findElement(By.xpath(".//button[text()='Войти']")).isDisplayed());
+        Assert.assertTrue(loginPage.isLoginButtonDisplayed());
     }
 }

@@ -20,7 +20,7 @@ public class MainPage {
     private final By saucesTab = By.xpath(".//span[text()='Соусы']/parent::*");
     private final By fillingsTab = By.xpath(".//span[text()='Начинки']/parent::*");
     private final By stellarBurgersLogo = By.xpath(".//div[contains(@class,'AppHeader_header__logo')]");
-
+    private final By constructorHeader = By.xpath(".//h1[contains(text(),'Соберите бургер')]");
     public MainPage(WebDriver driver) {
         this.driver = driver;
     }
@@ -51,7 +51,12 @@ public class MainPage {
                 .until(ExpectedConditions.visibilityOfElementLocated(constructorButton));
         return driver.findElement(constructorButton).isDisplayed();
     }
-
+    @Step("Проверить что открыта главная страница с конструктором")
+    public boolean isConstructorHeaderDisplayed() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(constructorHeader));
+        return driver.findElement(constructorHeader).isDisplayed();
+    }
     @Step("Нажать на Булки")
     public void clickBunsTab() {
         clickByJs(bunsTab);

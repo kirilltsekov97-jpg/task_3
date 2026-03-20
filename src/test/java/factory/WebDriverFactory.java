@@ -35,7 +35,7 @@ public class WebDriverFactory {
     }
 
     private static WebDriver createYandexDriver() {
-        WebDriverManager.chromedriver().browserVersion("142").setup();
+        WebDriverManager.chromedriver().browserVersion("144").setup();
 
         String yandexBinary = System.getProperty("yandex.binary");
         if (yandexBinary == null || yandexBinary.isBlank()) {

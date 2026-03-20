@@ -3,7 +3,9 @@ package pageobjects;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 public class LoginPage {
 
     private final WebDriver driver;
@@ -27,7 +29,12 @@ public class LoginPage {
     public void setPassword(String password) {
         driver.findElement(passwordInput).sendKeys(password);
     }
-
+    @Step("Проверить, что кнопка Войти отображается")
+    public boolean isLoginButtonDisplayed() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
+        return driver.findElement(loginButton).isDisplayed();
+    }
     @Step("Нажать Войти")
     public void clickLoginButton() {
         driver.findElement(loginButton).click();
